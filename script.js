@@ -1,60 +1,30 @@
-// Typing Animation
+const contactForm = document.getElementById("contactForm");
 
-const typing = document.getElementById("typing");
+contactForm.addEventListener("submit", function(event) {
 
-const words = [
-    "Frontend Web Developer",
-    "Web Designer",
-    "JavaScript Developer"
-];
+    event.preventDefault();
 
-let wordIndex = 0;
-let letterIndex = 0;
-let deleting = false;
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value;
 
-function typeEffect() {
+    const whatsappMessage =
+        "Hello EMTECH!\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Service needed: " + service + "\n\n" +
+        "Project details:\n" +
+        message;
 
-    let currentWord = words[wordIndex];
+    const phoneNumber = "2348168775776";
 
-    if (!deleting) {
+    const whatsappURL =
+        "https://api.whatsapp.com/send?phone=" +
+        phoneNumber +
+        "&text=" +
+        encodeURIComponent(whatsappMessage);
 
-        typing.textContent = currentWord.substring(0, letterIndex + 1);
+    window.location.href = whatsappURL;
 
-        letterIndex++;
-
-        if (letterIndex === currentWord.length) {
-
-            deleting = true;
-
-            setTimeout(typeEffect, 1500);
-
-            return;
-        }
-
-    } else {
-
-        typing.textContent = currentWord.substring(0, letterIndex - 1);
-
-        letterIndex--;
-
-        if (letterIndex === 0) {
-
-            deleting = false;
-
-            wordIndex++;
-
-            if (wordIndex === words.length) {
-
-                wordIndex = 0;
-
-            }
-
-        }
-
-    }
-
-    setTimeout(typeEffect, deleting ? 80 : 120);
-
-}
-
-typeEffect();
+});
